@@ -1,4 +1,4 @@
-export type BudgetPeriod = 'WEEKLY' | 'MONTHLY' | 'YEARLY';
+export type BudgetPeriod = 'weekly' | 'monthly' | 'yearly';
 
 export interface Budget {
   id: string;
@@ -7,11 +7,11 @@ export interface Budget {
   amount: number;
   period: BudgetPeriod;
   rollover_enabled: boolean;
-  current_rollover_amount: number;
+  current_rollover_amount?: number;
   alert_threshold: number;
-  notify_email: boolean;
-  notify_push: boolean;
-  notify_in_app: boolean;
+  notify_email?: boolean;
+  notify_push?: boolean;
+  notify_in_app?: boolean;
   created_at?: string;
   updated_at?: string;
 }

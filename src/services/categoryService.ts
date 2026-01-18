@@ -9,7 +9,7 @@ function mapCategory(row: CategoryDBRow): Category {
     id: row.id,
     user_id: row.user_id,
     name: row.name,
-    type: row.type.toUpperCase() as 'INCOME' | 'EXPENSE',
+    type: row.type,
     icon_key: row.icon || 'HelpCircle', // fallback
     color: row.color || '#64748B',
     parent_id: row.parent_id,

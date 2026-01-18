@@ -26,7 +26,7 @@ export const budgetService = {
     if (!user) throw new Error('User not authenticated');
 
     const { data, error } = await supabase
-      .rpc('get_budget_status', {
+      .rpc('get_budget_status' as any, {
         p_user_id: user.id,
         p_start_date: startDate.toISOString(),
         p_end_date: endDate.toISOString()
@@ -41,9 +41,15 @@ export const budgetService = {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) throw new Error('User not authenticated');
 
+    const { notify_email, notify_push, notify_in_app, ...dbBudget } = budget;
+
     const { data, error } = await supabase
       .from('budgets')
-      .insert({ ...budget, user_id: user.id })
+      .insert({
+        ...dbBudget,
+        user_id: user.id,
+        start_date: new Date().toISOString()
+      })
       .select()
       .single();
 

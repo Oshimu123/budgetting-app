@@ -18,7 +18,7 @@ export function useSavedFilters() {
         .order('name');
         
       if (error) throw error;
-      setSavedFilters(data as SavedFilter[]);
+      setSavedFilters(data as unknown as SavedFilter[]);
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -46,7 +46,7 @@ export function useSavedFilters() {
         .single();
 
       if (error) throw error;
-      setSavedFilters(prev => [...prev, data as SavedFilter]);
+      setSavedFilters(prev => [...prev, data as unknown as SavedFilter]);
       return data;
     } catch (err: any) {
       setError(err.message);

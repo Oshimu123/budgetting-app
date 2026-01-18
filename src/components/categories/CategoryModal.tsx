@@ -23,7 +23,7 @@ import { Category } from '@/types/category';
 // -- Zod Schema --
 const categorySchema = z.object({
   name: z.string().min(1, "Name is required"),
-  type: z.enum(['INCOME', 'EXPENSE']),
+  type: z.enum(['income', 'expense']),
   icon_key: z.string().min(1, "Icon is required"),
   color: z.string().min(1, "Color is required"),
   parent_id: z.string().nullable().optional(),
@@ -58,10 +58,10 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
     setValue,
     formState: { errors },
   } = useForm<CategoryFormValues>({
-    resolver: zodResolver(categorySchema),
+    resolver: zodResolver(categorySchema) as any,
     defaultValues: {
       name: '',
-      type: 'EXPENSE',
+      type: 'expense',
       icon_key: 'HelpCircle',
       color: '#64748B',
       parent_id: null,
@@ -88,7 +88,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
         } else {
             reset({
               name: '',
-              type: 'EXPENSE',
+              type: 'expense',
               icon_key: 'HelpCircle',
               color: '#64748B',
               parent_id: null,
@@ -120,8 +120,8 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
                       <SelectValue placeholder="Select type" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="INCOME">Income</SelectItem>
-                      <SelectItem value="EXPENSE">Expense</SelectItem>
+                      <SelectItem value="income">Income</SelectItem>
+                      <SelectItem value="expense">Expense</SelectItem>
                     </SelectContent>
                   </Select>
                 )}

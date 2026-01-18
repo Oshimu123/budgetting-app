@@ -1,6 +1,6 @@
 import { SupabaseClient } from '@supabase/supabase-js';
 
-export type TransactionType = 'INCOME' | 'EXPENSE' | 'TRANSFER';
+export type TransactionType = 'income' | 'expense' | 'transfer';
 
 export interface FilterConfig {
   textSearch?: string;

@@ -1,5 +1,5 @@
-export type GoalType = 'SAVINGS' | 'SINKING_FUND' | 'DEBT';
-export type ContributionFrequency = 'DAILY' | 'WEEKLY' | 'MONTHLY';
+export type GoalType = 'savings' | 'sinking_fund' | 'debt_payoff';
+export type ContributionFrequency = 'daily' | 'weekly' | 'monthly' | 'yearly';
 
 export interface Goal {
   id: string;
