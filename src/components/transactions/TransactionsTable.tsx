@@ -75,10 +75,7 @@ export function TransactionsTable({
         },
         cell: ({ row }) => {
             // Handle both date and transactionDate for compatibility
-            const dateVal = row.original.transactionDate || row.original.date; // Use specific property or fallback
-            // Actually type says transactionDate but mock might use date. Let's safeguard.
-            // Wait, type Transaction in `transaction.ts` has `transactionDate`. 
-            // MockData usually has `date`. I'll try to use the one that exists.
+            const dateVal = row.original.transactionDate;
             const date = new Date(dateVal || new Date());
             return (
                 <div className="flex items-center gap-2 text-muted-foreground whitespace-nowrap">
@@ -134,7 +131,7 @@ export function TransactionsTable({
             currency: row.original.currency,
           }).format(amount);
           
-          const isIncome = row.original.type === 'INCOME';
+          const isIncome = row.original.type === 'income';
           
           return <div className={cn("text-right font-medium", isIncome ? "text-green-600" : "text-red-600")}>{isIncome ? '+' : '-'}{formatted}</div>;
         },

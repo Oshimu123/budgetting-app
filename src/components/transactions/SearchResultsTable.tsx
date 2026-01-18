@@ -64,8 +64,8 @@ export function SearchResultsTable({
                     <span className="text-gray-400 italic">Uncategorized</span>
                   )}
                 </td>
-                <td className={`px-4 py-3 font-bold ${tx.type === 'INCOME' ? 'text-green-600' : 'text-red-600'}`}>
-                  {tx.type === 'INCOME' ? '+' : '-'}${Math.abs(tx.amount).toFixed(2)}
+                <td className={`px-4 py-3 font-bold ${tx.type === 'income' ? 'text-green-600' : 'text-red-600'}`}>
+                  {tx.type === 'income' ? '+' : '-'}${Math.abs(tx.amount).toFixed(2)}
                 </td>
                 <td className="px-4 py-3 text-gray-600">
                   {tx.accounts?.name}

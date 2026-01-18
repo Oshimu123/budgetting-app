@@ -69,13 +69,15 @@ export const useVault = () => {
       const { data, error: dbError } = await supabase
         .from("vault_items")
         .insert({
-          type: "FILE",
-          folder_id: folderId,
-          storage_path: storagePath,
-          iv: ivHex, // IV for the file payload
-          encrypted_metadata: storedMetadata,
-          // salt: null, // Global salt used
-        })
+          item_type: "document",
+          encrypted_data: JSON.stringify({
+             storage_path: storagePath,
+             iv: ivHex,
+             metadata: storedMetadata
+          }),
+          name: file.name,
+          user_id: (await supabase.auth.getUser()).data.user?.id
+        } as any)
         .select()
         .single();
 
@@ -173,12 +175,12 @@ export const useVault = () => {
     
     const { data, error } = await supabase
       .from("users")
-      .select("vault_salt")
+      .select("vault_password_hash")
       .eq("id", user.id)
       .single();
       
     if (error || !data) return false;
-    return !!data.vault_salt;
+    return !!data.vault_password_hash;
   };
 
   return {

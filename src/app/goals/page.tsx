@@ -18,9 +18,9 @@ export default function GoalsDashboard() {
     return <div className="p-8 text-center">Loading goals...</div>;
   }
 
-  const savingsGoals = goals.filter(g => g.type === 'SAVINGS');
-  const sinkingFunds = goals.filter(g => g.type === 'SINKING_FUND');
-  const debtGoals = goals.filter(g => g.type === 'DEBT');
+  const savingsGoals = goals.filter(g => g.goal_type === 'savings');
+  const sinkingFunds = goals.filter(g => g.goal_type === 'sinking_fund');
+  const debtGoals = goals.filter(g => g.goal_type === 'debt_payoff');
 
   const totalSaved = savingsGoals.concat(sinkingFunds).reduce((sum, g) => sum + g.current_amount, 0);
   const totalDebt = debtGoals.reduce((sum, g) => sum + (g.target_amount - g.current_amount), 0); // Remaining debt

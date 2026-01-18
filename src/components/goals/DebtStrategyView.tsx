@@ -15,7 +15,7 @@ export function DebtStrategyView({ goals, monthlyExtraBudget = 0 }: DebtStrategy
   const [strategy, setStrategy] = useState<'SNOWBALL' | 'AVALANCHE'>('SNOWBALL');
 
   // Filter only DEBT goals
-  const debtGoals = useMemo(() => goals.filter(g => g.type === 'DEBT'), [goals]);
+  const debtGoals = useMemo(() => goals.filter(g => g.goal_type === 'debt_payoff'), [goals]);
 
   // Convert to DebtInfo for calculator
   const debts: DebtInfo[] = useMemo(() => debtGoals.map(g => ({

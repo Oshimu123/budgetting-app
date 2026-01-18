@@ -191,7 +191,7 @@ export function TransactionForm({ accounts, categories, onSuccess, onCancel }: T
                   : 'text-muted-foreground hover:text-foreground'
               )}
             >
-              {type.charAt(0) + type.slice(1).toLowerCase()}
+              {type.charAt(0).toUpperCase() + type.slice(1).toLowerCase()}
             </button>
           ))}
         </div>

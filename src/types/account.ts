@@ -1,12 +1,12 @@
 export enum AccountType {
-  CHECKING = 'CHECKING', // Zichtrekening
-  SAVINGS = 'SAVINGS', // Spaarrekening
-  CREDIT_CARD = 'CREDIT_CARD',
-  INVESTMENT = 'INVESTMENT',
-  E_WALLET = 'E_WALLET', // PayPal, Revolut, etc.
-  GIFT_CARD = 'GIFT_CARD',
-  CASH = 'CASH',
-  LOAN = 'LOAN', // Negative balance capability
+  CHECKING = 'checking', // Zichtrekening
+  SAVINGS = 'savings', // Spaarrekening
+  CREDIT_CARD = 'credit_card',
+  INVESTMENT = 'investment',
+  E_WALLET = 'e_wallet', // PayPal, Revolut, etc.
+  GIFT_CARD = 'gift_card',
+  CASH = 'cash',
+  LOAN = 'loan', // Negative balance capability
 }
 
 export interface AccountProvider {

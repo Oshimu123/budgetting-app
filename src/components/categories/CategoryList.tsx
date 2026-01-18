@@ -67,7 +67,7 @@ const CategoryRow = ({
             {level === 0 && (
                  <span className={cn(
                     "text-[10px] px-2 py-0.5 rounded-full font-semibold ml-2",
-                    category.type === 'INCOME' ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"
+                    category.type === 'income' ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"
                  )}>
                     {category.type}
                  </span>

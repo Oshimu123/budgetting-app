@@ -32,12 +32,14 @@ import {
 
 import { budgetService } from "@/services/budgetService"
 import { CreateBudgetInput, BudgetPeriod } from "@/types/budget"
-import { supabase } from "@/lib/supabase"
+import { createClient } from "@/utils/supabase/client"
+
+const supabase = createClient()
 
 const createBudgetSchema = z.object({
   category_id: z.string().min(1, "Category is required"),
-  amount: z.string().transform((val) => Number(val)).refine((val) => val > 0, "Amount must be greater than 0"),
-  period: z.enum(["WEEKLY", "MONTHLY", "YEARLY"] as [string, ...string[]]),
+  amount: z.coerce.number().min(0.01, "Amount must be greater than 0"),
+  period: z.enum(["weekly", "monthly", "yearly"] as [string, ...string[]]),
   rollover_enabled: z.boolean().default(false),
   alert_threshold: z.number().min(50).max(100),
   notify_email: z.boolean().default(false),
@@ -57,10 +59,10 @@ export function CreateBudgetModal({ open, onOpenChange }: CreateBudgetModalProps
   const queryClient = useQueryClient()
 
   const { control, handleSubmit, reset, watch, setValue, formState: { errors } } = useForm<CreateBudgetFormValues>({
-    resolver: zodResolver(createBudgetSchema),
+    resolver: zodResolver(createBudgetSchema) as any,
     defaultValues: {
       amount: 0,
-      period: "MONTHLY",
+      period: "monthly",
       rollover_enabled: false,
       alert_threshold: 80,
       notify_email: false,
@@ -169,9 +171,9 @@ export function CreateBudgetModal({ open, onOpenChange }: CreateBudgetModalProps
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="WEEKLY">Weekly</SelectItem>
-                        <SelectItem value="MONTHLY">Monthly</SelectItem>
-                        <SelectItem value="YEARLY">Yearly</SelectItem>
+                        <SelectItem value="weekly">Weekly</SelectItem>
+                        <SelectItem value="monthly">Monthly</SelectItem>
+                        <SelectItem value="yearly">Yearly</SelectItem>
                       </SelectContent>
                     </Select>
                   )}

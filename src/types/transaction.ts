@@ -1,16 +1,16 @@
 // Transaction Types for Budgeting App
 
 export enum TransactionType {
-  EXPENSE = 'EXPENSE',
-  INCOME = 'INCOME',
-  TRANSFER = 'TRANSFER',
+  EXPENSE = 'expense',
+  INCOME = 'income',
+  TRANSFER = 'transfer',
 }
 
 export enum RecurringFrequency {
-  DAILY = 'DAILY',
-  WEEKLY = 'WEEKLY',
-  MONTHLY = 'MONTHLY',
-  YEARLY = 'YEARLY',
+  DAILY = 'daily',
+  WEEKLY = 'weekly',
+  MONTHLY = 'monthly',
+  YEARLY = 'yearly',
 }
 
 export interface TransactionFormData {
@@ -74,7 +74,7 @@ export interface TransactionRow {
   user_id: string;
   account_id: string;
   destination_account_id?: string | null;
-  transaction_type: 'EXPENSE' | 'INCOME' | 'TRANSFER';
+  transaction_type: 'expense' | 'income' | 'transfer';
   amount: number;
   currency: string;
   category_id?: string | null;
@@ -95,7 +95,7 @@ export interface RecurringRuleRow {
   id: string;
   transaction_id: string;
   user_id: string;
-  frequency: 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'YEARLY';
+  frequency: 'daily' | 'weekly' | 'monthly' | 'yearly';
   interval_value: number;
   end_date?: string | null;
   next_occurrence: string;

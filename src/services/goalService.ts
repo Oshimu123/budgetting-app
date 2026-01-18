@@ -89,7 +89,7 @@ export const GoalService = {
             .eq('id', contribution.goal_id);
     }
     
-    return newContribution as GoalContribution;
+    return newContribution as unknown as GoalContribution;
   },
 
   async getContributions(goalId: string) {
@@ -101,6 +101,6 @@ export const GoalService = {
       .order('date', { ascending: false }));
 
     if (error) throw error;
-    return data as GoalContribution[];
+    return data as unknown as GoalContribution[];
   },
 };

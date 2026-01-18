@@ -1,4 +1,4 @@
-export type CategoryType = 'INCOME' | 'EXPENSE';
+export type CategoryType = 'income' | 'expense';
 
 export interface Category {
   id: string;
@@ -18,7 +18,7 @@ export interface CategoryDBRow {
   id: string;
   user_id: string;
   name: string;
-  type: 'income' | 'expense' | 'INCOME' | 'EXPENSE'; // Handle potential DB messiness
+  type: 'income' | 'expense';
   icon: string | null;  // DB uses 'icon'
   color: string | null;
   parent_id: string | null;
